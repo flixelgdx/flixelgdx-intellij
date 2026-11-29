@@ -23,12 +23,11 @@ The source lives in one Gradle module under `src/main/kotlin/org/flixelgdx/intel
   after a change (`GradleRefresh`).
 - **`wizard`**: The FlixelGDX entry in File > New > Project, which renders the templates and imports the result.
 - **`actions`**: The Tools > FlixelGDX menu and its dialogs (platforms, debugger, upgrade).
-- **`runconfig`**: The Gradle run configurations for each enabled platform, and the Open FlixelGDX Debugger
-  before-launch step.
+- **`runconfig`**: The Open FlixelGDX Debugger before-launch step for Gradle run configurations.
 - **`debugger`**: Finding, installing (from its latest GitHub release), and starting the FlixelGDX Debugger.
 - **`inspections`**: The four FlixelGDX inspections for Java and Kotlin game code, built on UAST.
 - **`wgsl`**: WGSL shader support (TextMate grammar bundle, file template, live templates).
-- **`settings`** and **`startup`**: The settings pages and the check that runs when a FlixelGDX project opens.
+- **`settings`**: The settings page under Settings > Tools > FlixelGDX.
 
 See [ARCHITECTURE.md](ARCHITECTURE.md) for how these fit together.
 
@@ -46,7 +45,7 @@ is ambiguous.
 
   1. Ask yourself whether the requested design or refactor is actually good for the plugin. A change belongs here if
      it is about creating or changing a game project, or about IDE-only help for game code (inspections, WGSL
-     editing, run configurations). Rules that the build itself must enforce belong in the framework's Gradle settings
+     editing, the debugger). Rules that the build itself must enforce belong in the framework's Gradle settings
      plugin instead, so they also apply to people who edit the files by hand.
   2. If it hurts the plugin, breaks invariants, or there is clearly a better path, **stop before editing files or running commands**.
   3. Explain why (pros and cons), suggest better alternatives, and ask whether the user still wants to proceed.
@@ -87,8 +86,7 @@ When explaining code or introducing patterns:
 - Plan every change to an existing game file as `TextEdit`s with the `toml` package, and apply them through
   `DocumentEdits`, so the change is one undoable command and open editors see it. Never rewrite a whole file a person
   may have edited; keep their comments and layout.
-- Use the TOML PSI to find where things are. Do not parse TOML by hand, except for the plain-text `ProjectToml`
-  reader that runs before the IDE has parsed anything.
+- Use the TOML PSI to find where things are. Do not parse TOML by hand.
 - New games come from the template files under `src/main/resources/org/flixelgdx/intellij/templates/`. Keep
   `index.txt` in step with the folder, and rewrite the golden files with `./gradlew test -Pgolden.update=true` after
   a deliberate template change, then review the diff.

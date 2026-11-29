@@ -21,24 +21,20 @@
  * OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
  * SOFTWARE.
  */
-package org.flixelgdx.intellij.startup
+package org.flixelgdx.intellij.runconfig
 
-import com.intellij.openapi.components.service
-import com.intellij.openapi.project.Project
-import com.intellij.openapi.startup.ProjectActivity
-import kotlinx.coroutines.Dispatchers
-import kotlinx.coroutines.withContext
-import org.flixelgdx.intellij.game.GameProject
-import org.flixelgdx.intellij.runconfig.RunConfigSync
+import org.junit.Assert.assertFalse
+import org.junit.Assert.assertTrue
+import org.junit.Test
 
-/**
- * Runs when a project opens. If it is a FlixelGDX project (it has a `project.toml` in its root), it makes sure the
- * Gradle run configurations exist (see [RunConfigSync]).
- */
-class GameStartupActivity : ProjectActivity {
+class DebuggerBeforeRunProviderTest {
 
-  override suspend fun execute(project: Project) {
-    if (!withContext(Dispatchers.IO) { GameProject.isGame(project) }) return
-    project.service<RunConfigSync>().sync()
+  @Test
+  fun recognizesTheDebugToolsTasks() {
+    assertTrue(DebuggerBeforeRunProvider.isDebugTools(listOf(":desktop:debug")))
+    assertTrue(DebuggerBeforeRunProvider.isDebugTools(listOf(":html5:debug", "--info")))
+    assertFalse(DebuggerBeforeRunProvider.isDebugTools(listOf(":desktop:run")))
+    assertFalse(DebuggerBeforeRunProvider.isDebugTools(listOf(":android:installDebug")))
+    assertFalse(DebuggerBeforeRunProvider.isDebugTools(emptyList()))
   }
 }

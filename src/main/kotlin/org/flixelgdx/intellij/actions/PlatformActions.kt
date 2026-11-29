@@ -35,7 +35,6 @@ import com.intellij.openapi.vfs.VfsUtil
 import com.intellij.psi.PsiFileFactory
 import org.flixelgdx.intellij.game.GameProject
 import org.flixelgdx.intellij.game.Notifier
-import org.flixelgdx.intellij.runconfig.RunConfigSync
 import org.flixelgdx.intellij.template.GameTemplateData
 import org.flixelgdx.intellij.template.GameTemplates
 import org.flixelgdx.intellij.template.ProjectWriter
@@ -115,7 +114,7 @@ class AddPlatformAction : GameAction() {
     })
   }
 
-  /** Adds the missing catalog entries and the platform itself, then syncs Gradle and the run configurations. */
+  /** Adds the missing catalog entries and the platform itself, then syncs Gradle. */
   private fun enable(project: Project, dir: Path, platform: String, catalogText: String) {
     val changes = listOf(
       FileChange.toml(dir.resolve(VersionCatalog.PATH)) { current ->
@@ -127,7 +126,6 @@ class AddPlatformAction : GameAction() {
     )
     DocumentEdits.edit(project, TITLE, changes)
     GameProject.refresh(project)
-    project.service<RunConfigSync>().sync()
   }
 
   private fun templateData(
@@ -191,7 +189,6 @@ class RemovePlatformAction : GameAction() {
     if (dialog.checked) deleteFolder(project, dir.resolve(platform))
     notifier.info(project, TITLE, "Removed $platform.")
     GameProject.refresh(project)
-    project.service<RunConfigSync>().sync()
   }
 
   private fun deleteFolder(project: Project, folder: Path) {

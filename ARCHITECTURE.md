@@ -25,7 +25,7 @@ collection classes, and the WGSL shader contract) for its inspections and shader
    ProjectWriter (writes every file at once, and removes them again if one fails)
                   |
                   v
-   Gradle import, then RunConfigSync
+   Gradle import
 ```
 
 - **The template files** live under `src/main/resources/org/flixelgdx/intellij/templates/` in three layers:
@@ -70,8 +70,7 @@ Everything lives in one Gradle module, under `src/main/kotlin/org/flixelgdx/inte
 - **`template`**: `GameTemplates`, `TextTemplate`, `Escapes`, `GameTemplateData`, `GameNames` (class name and file name slug)
   and `ProjectWriter`, described above. Nothing here touches the IDE, so it is tested with plain unit tests.
 - **`toml`**: `TomlEdits` (small planned edits of TOML files), `VersionCatalog`, `GameProjectToml`, `CatalogMerge`,
-  `SettingsPluginVersion`, `DocumentEdits` (applies edits through the IDE's documents), and
-  `ProjectToml` (a plain-text reader of the platforms for the startup check).
+  `SettingsPluginVersion`, and `DocumentEdits` (applies edits through the IDE's documents).
 - **`maven`**: `MavenCentral` reads `maven-metadata.xml` to find the latest release of an artifact.
 - **`game`**: `GameProject` (a project is a FlixelGDX game when its root has a `project.toml`), `Notifier`
   (the plugin's notifications) and `GradleRefresh`.
@@ -83,9 +82,8 @@ Everything lives in one Gradle module, under `src/main/kotlin/org/flixelgdx/inte
   `AndroidSdk` finds an installed Android SDK.
 - **`actions`**: The Tools > FlixelGDX menu. `GameAction` is the base class that shows an action only in FlixelGDX
   projects. The dialogs only collect values; the actions plan the edits with the `toml` package.
-- **`runconfig`**: `RunConfigPlanner` decides which Gradle run configurations should exist for the enabled platforms
-  (a pure function, so it is unit tested), and `RunConfigSync` applies the plan. `DebuggerBeforeRunProvider` adds the
-  Open FlixelGDX Debugger step to the Before launch list.
+- **`runconfig`**: `DebuggerBeforeRunProvider` adds the Open FlixelGDX Debugger step to the Before launch list of
+  Gradle run configurations that run a debug-tools task.
 - **`debugger`**: Finding the FlixelGDX Debugger (`DebuggerDetector`, `DebuggerLocator`, `DebuggerPaths`),
   installing it from its latest GitHub release (`DebuggerInstaller`, `DebuggerRelease`, `DebuggerUnpacker`,
   `DebuggerLaunchers`, `InstallProgress`), and starting it as its own process (`DebuggerLauncher`).
@@ -98,9 +96,8 @@ Everything lives in one Gradle module, under `src/main/kotlin/org/flixelgdx/inte
 - **`wgsl`**: WGSL shader editing. `WgslBundleProvider` hands the bundled TextMate grammar to the IDE,
   `NewWgslShaderAction` creates a starter shader from the file template, `WgslContext` scopes the live templates to
   `.wgsl` files, and `WgslContract` keeps the names of the framework's shader contract in one place.
-- **`settings`**: The application settings (`PluginSettings`, the debugger path) and the project settings
-  (`PluginProjectSettings`, run configuration choices), with their pages under Settings > Tools > FlixelGDX.
-- **`startup`**: `GameStartupActivity` syncs the run configurations when a FlixelGDX project opens.
+- **`settings`**: The application settings (`PluginSettings`, the debugger path), with their page under Settings >
+  Tools > FlixelGDX.
 
 ## Resources
 

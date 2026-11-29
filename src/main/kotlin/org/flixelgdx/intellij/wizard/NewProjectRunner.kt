@@ -37,7 +37,6 @@ import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
 import org.flixelgdx.intellij.game.Notifier
 import org.flixelgdx.intellij.maven.MavenCentral
-import org.flixelgdx.intellij.runconfig.RunConfigSync
 import org.flixelgdx.intellij.template.FrameworkSource
 import org.flixelgdx.intellij.template.GameLanguage
 import org.flixelgdx.intellij.template.GameTemplates
@@ -96,7 +95,6 @@ class NewProjectRunner(private val project: Project, private val scope: Coroutin
 
       override fun onSuccess() {
         importGradle(spec.dir)
-        project.service<RunConfigSync>().sync()
       }
 
       override fun onThrowable(error: Throwable) {

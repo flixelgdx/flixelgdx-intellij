@@ -16,15 +16,8 @@
         id="org.flixelgdx.intellij.settings"
         instance="org.flixelgdx.intellij.settings.PluginConfigurable"
         displayName="FlixelGDX"/>
-    <projectConfigurable
-        parentId="org.flixelgdx.intellij.settings"
-        id="org.flixelgdx.intellij.settings.project"
-        instance="org.flixelgdx.intellij.settings.PluginProjectConfigurable"
-        displayName="Project"
-        nonDefaultProject="true"/>
     <stepsBeforeRunProvider implementation="org.flixelgdx.intellij.runconfig.DebuggerBeforeRunProvider"/>
     <newProjectWizard.generator implementation="org.flixelgdx.intellij.wizard.NewGameWizard"/>
-    <postStartupActivity implementation="org.flixelgdx.intellij.startup.GameStartupActivity"/>
     <localInspection
         language="UAST"
         shortName="FlixelGdxAllocation"

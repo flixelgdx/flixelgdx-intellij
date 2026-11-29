@@ -66,7 +66,7 @@ class DebuggerBeforeRunProvider : BeforeRunTaskProvider<DebuggerBeforeRunTask>()
   /** Offers the step only for Gradle configurations that run a debug-tools task. */
   override fun createTask(runConfiguration: RunConfiguration): DebuggerBeforeRunTask? {
     val config = runConfiguration as? GradleRunConfiguration ?: return null
-    if (!RunConfigPlanner.isDebugTools(config.settings.taskNames.orEmpty())) return null
+    if (!isDebugTools(config.settings.taskNames.orEmpty())) return null
     return DebuggerBeforeRunTask()
   }
 
@@ -102,5 +102,11 @@ class DebuggerBeforeRunProvider : BeforeRunTaskProvider<DebuggerBeforeRunTask>()
 
     /** The name shown in the Before launch list. */
     const val NAME = "Open FlixelGDX Debugger"
+
+    /** The Gradle tasks that start the game in the framework's debug mode, which the debugger connects to. */
+    val DEBUG_TASKS = listOf(":desktop:debug", ":html5:debug")
+
+    /** Whether [tasks] (the task list of a Gradle run configuration) contains a debug-tools task. */
+    fun isDebugTools(tasks: List<String>): Boolean = tasks.any { it in DEBUG_TASKS }
   }
 }
