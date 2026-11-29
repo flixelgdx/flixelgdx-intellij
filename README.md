@@ -9,7 +9,8 @@ IntelliJ IDEA integration with the FlixelGDX game framework. Create or configure
 - An out-of-the-box project setup wizard, with many customizable settings to create your dream project in an instant.
 - Integration and one-click installer for downloading and configuring the framework's debugger app.
 - One-click configurations for adding or removing platform modules.
-- WGSL shader templates and linting with the framework's rendering engine, backed by [jwebgpu]()
+- WGSL shader templates and linting with the framework's rendering engine, backed by [jwebgpu](https://github.com/stringdotjar/jwebgpu).
+- And much more!
 
 ## Requirements
 

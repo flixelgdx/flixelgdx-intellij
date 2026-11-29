@@ -2,6 +2,8 @@
 
 ## [Unreleased]
 
+## [1.0.0] - 2026-11-28
+
 ### Added
 
 - A New Project wizard under File > New > Project that creates a FlixelGDX game from templates bundled with the plugin and imports it as a Gradle project. It asks for the title, company, version, package, window size, language (Java or Kotlin), platforms, template, framework version and a Git repository, and finds the latest framework release on Maven Central unless a version is typed. Under Advanced, the framework can instead come from the Maven local repository or from a local clone as a composite build, for testing changes to the framework. Kotlin games also get the Kotlin extension of the framework.
@@ -18,3 +20,6 @@
 - A Debugger executable setting and an Install Debugger button under Tools > FlixelGDX. The debugger is found from the settings, its install folder, or PATH.
 - Install Debugger, which downloads the latest FlixelGDX Debugger release from GitHub with download progress, checks it, swaps it into its install folder and creates the Linux and macOS launchers.
 - An Open FlixelGDX Debugger step for the Before launch list of Gradle run configurations that run the debug-tools tasks, added automatically to new Debug Tools configurations when the debugger is installed.
+
+[Unreleased]: https://github.com/flixelgdx/flixelgdx-intellij/compare/v1.0.0...HEAD
+[1.0.0]: https://github.com/flixelgdx/flixelgdx-intellij/commits/v1.0.0
