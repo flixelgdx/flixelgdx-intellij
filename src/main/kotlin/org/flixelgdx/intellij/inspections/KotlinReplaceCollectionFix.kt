@@ -71,7 +71,10 @@ class KotlinReplaceCollectionFix(private val plan: KotlinCollectionPlan.Plan) : 
     val variable = variableOf(element) ?: return
     val init = variable.uastInitializer?.sourcePsi ?: return
     val typeRef = variable.typeReference?.sourcePsi
-    val document = updater.document
+    // The element lives in the copy of the file that the quick fix edits, so its document is the one to change. It is
+    // taken from the file's view provider, because ModPsiUpdater.getDocument() does not exist in IDE 2025.3.
+    val documents = PsiDocumentManager.getInstance(project)
+    val document = element.containingFile.viewProvider.document ?: return
     val edits = ArrayList<Triple<Int, Int, String>>()
     edits += Triple(init.textRange.startOffset, init.textRange.endOffset, plan.initializerText)
     val typeText = plan.typeText
@@ -80,7 +83,7 @@ class KotlinReplaceCollectionFix(private val plan: KotlinCollectionPlan.Plan) : 
     }
     importEdit(document.text)?.let(edits::add)
     for ((start, end, text) in edits.sortedByDescending { it.first }) document.replaceString(start, end, text)
-    PsiDocumentManager.getInstance(project).commitDocument(document)
+    documents.commitDocument(document)
   }
 
   /** Plans the import of the FlixelGDX class, or returns null when the file already has it. */
