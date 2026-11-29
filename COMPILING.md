@@ -20,7 +20,8 @@ The one difference is the JDK version: this repository needs **JDK 21**, not JDK
 4. [Running the tests](#running-the-tests)
 5. [Running the plugin verifier](#running-the-plugin-verifier)
 6. [Trying the plugin locally](#trying-the-plugin-locally)
-7. [Troubleshooting](#troubleshooting)
+7. [Publishing to the JetBrains Marketplace](#publishing-to-the-jetbrains-marketplace)
+8. [Troubleshooting](#troubleshooting)
 
 ---
 
@@ -136,6 +137,47 @@ one with File > New > Project > FlixelGDX.
 
 Build the zip with `./gradlew buildPlugin`, then in IntelliJ IDEA open **Settings > Plugins**, click the gear icon,
 choose **Install Plugin from Disk...**, and pick the zip from `build/distributions/`.
+
+---
+
+## Publishing to the JetBrains Marketplace
+
+This section is for maintainers. Releases are signed so the IDE can tell that the zip really comes from FlixelGDX
+and was not changed on the way. The build reads the signing key and the Marketplace token from environment
+variables, so they never end up in the repository.
+
+| Variable | What it holds |
+|---|---|
+| `CERTIFICATE_CHAIN` | The contents of `chain.crt` |
+| `PRIVATE_KEY` | The contents of `private_encrypted.pem` |
+| `PRIVATE_KEY_PASSWORD` | The password of that key |
+| `PUBLISH_TOKEN` | A permanent token from your JetBrains Marketplace profile |
+
+### Creating the signing key (once)
+
+Run these outside the repository and keep the files somewhere safe, such as a password manager. Losing them means
+creating a new key; leaking them lets someone else sign releases.
+
+```bash
+openssl genpkey -aes-256-cbc -algorithm RSA -out private_encrypted.pem -pkeyopt rsa_keygen_bits:4096
+openssl req -key private_encrypted.pem -new -x509 -days 3650 -out chain.crt
+```
+
+The first command creates a 4096-bit RSA private key encrypted with a password you choose. The second creates a
+self-signed certificate for that key, valid for ten years.
+
+### Releasing a version
+
+1. Set `pluginVersion` in `gradle.properties`. A version with a suffix such as `1.1.0-beta.1` goes to the `beta`
+   channel, and a plain one such as `1.1.0` to the default channel everyone sees.
+2. Run `./gradlew patchChangelog` to turn the `[Unreleased]` section of `CHANGELOG.md` into the version's section.
+   Commit both files.
+3. Run the tests and the full verifier (`./gradlew test` and `./gradlew verifyPlugin`).
+4. Export the four variables, then run `./gradlew publishPlugin`. It builds, signs and uploads the zip.
+
+The very first version of the plugin cannot be uploaded by Gradle. Run `./gradlew signPlugin` instead and upload
+`build/distributions/flixelgdx-intellij-<version>-signed.zip` at plugins.jetbrains.com with **Upload plugin**. Every
+later version can use `publishPlugin`. JetBrains reviews each upload before it goes public.
 
 ---
 

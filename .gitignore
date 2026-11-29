@@ -10,3 +10,7 @@ out/
 .DS_Store
 local.properties
 hs_err_pid*
+
+# Plugin signing keys. Never commit these.
+*.pem
+*.crt

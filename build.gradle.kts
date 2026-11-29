@@ -82,6 +82,22 @@ intellijPlatform {
     }
   }
 
+  // The signing key and the Marketplace token come from environment variables, so no secret is ever committed.
+  // See the Publishing section of COMPILING.md for how to create them.
+  signing {
+    certificateChain = providers.environmentVariable("CERTIFICATE_CHAIN")
+    privateKey = providers.environmentVariable("PRIVATE_KEY")
+    password = providers.environmentVariable("PRIVATE_KEY_PASSWORD")
+  }
+
+  publishing {
+    token = providers.environmentVariable("PUBLISH_TOKEN")
+    // A version such as 1.1.0-beta.1 goes to the beta channel, and a plain version such as 1.1.0 to the default one.
+    channels = providers.gradleProperty("pluginVersion").map { v ->
+      listOf(v.substringAfter('-', "").substringBefore('.').ifEmpty { "default" })
+    }
+  }
+
   pluginVerification {
     ides {
       // Set -PverifyLocal=true to check only the IDE the plugin is built against.
