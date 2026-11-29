@@ -64,8 +64,8 @@ class FileChange(val path: Path, val plan: (PsiFile) -> List<TextEdit>) {
  * Example:
  * ```
  * val catalog = dir.resolve(VersionCatalog.PATH)
- * DocumentEdits.edit(project, "Add Library", listOf(FileChange.toml(catalog) { file ->
- *   VersionCatalog(file).addLibrary(alias, coordinates, "core")
+ * DocumentEdits.edit(project, "Upgrade FlixelGDX", listOf(FileChange.toml(catalog) { file ->
+ *   VersionCatalog(file).setVersion(VersionCatalog.FRAMEWORK_VERSION, "0.8.0")
  * }))
  * ```
  */

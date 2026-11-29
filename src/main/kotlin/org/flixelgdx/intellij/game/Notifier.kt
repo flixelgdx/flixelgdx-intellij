@@ -33,7 +33,7 @@ import com.intellij.openapi.project.Project
  *
  * Example:
  * ```
- * service<Notifier>().info(project, "Add Library", "Added flixelgdx-ui to the core bundle.")
+ * service<Notifier>().info(project, "Add Platform", "Added html5.")
  * ```
  */
 @Service(Service.Level.APP)

@@ -30,32 +30,6 @@ import org.junit.Test
 class CatalogTextTest {
 
   @Test
-  fun coordinatesAreParsedStrictly() {
-    val expected = Coordinates("org.flixelgdx", "flixelgdx-ui", "0.7.2")
-    assertEquals(expected, Coordinates.parse(" org.flixelgdx : flixelgdx-ui:0.7.2 "))
-    assertNull(Coordinates.parse("org.flixelgdx:flixelgdx-ui"))
-    assertNull(Coordinates.parse("a:b:c:d"))
-    assertNull(Coordinates.parse("a b:c:1"))
-    assertNull(Coordinates.parse("a::1"))
-  }
-
-  @Test
-  fun aliasesFollowGradleRules() {
-    assertNull(CatalogNames.aliasProblem("flixelgdx-ui"))
-    assertNull(CatalogNames.aliasProblem("gdx.ai_2"))
-    assertEquals("The alias must not be empty.", CatalogNames.aliasProblem(""))
-    assertEquals("The alias must not end with '-'.", CatalogNames.aliasProblem("abc-"))
-    assertEquals(true, CatalogNames.aliasProblem("Upper")?.startsWith("The alias must start"))
-  }
-
-  @Test
-  fun aliasForArtifact() {
-    assertEquals("flixelgdx-ui", CatalogNames.aliasFor("flixelgdx-ui"))
-    assertEquals("my-lib", CatalogNames.aliasFor("My_Lib"))
-    assertEquals("lib-2d", CatalogNames.aliasFor("2d"))
-  }
-
-  @Test
   fun settingsPluginVersion() {
     val text = "plugins {\n  id(\"org.flixelgdx.project\") version \"0.7.2\"\n}\n"
     assertEquals("0.7.2", SettingsPluginVersion.find(text))

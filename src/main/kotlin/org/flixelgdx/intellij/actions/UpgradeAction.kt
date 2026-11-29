@@ -40,7 +40,7 @@ import org.flixelgdx.intellij.toml.VersionCatalog.Companion.FRAMEWORK_VERSION
 import org.flixelgdx.intellij.toml.VersionCatalog.Companion.KTX_VERSION
 import java.nio.file.Path
 
-/** Helpers shared by the library actions. */
+/** Helpers for reading the version catalog of a game. */
 private object Catalog {
 
   /** The path of the version catalog of [project], or `null` for a project without a base folder. */
@@ -54,67 +54,6 @@ private object Catalog {
       service<Notifier>().error(project, title, "The version catalog ${VersionCatalog.PATH} was not found.")
     }
     return result
-  }
-}
-
-/**
- * Tools > FlixelGDX > Add Library: adds Maven coordinates to the version catalog and to the bundle of a module, then
- * syncs Gradle.
- */
-class AddLibraryAction : GameAction() {
-
-  override fun actionPerformed(e: AnActionEvent) {
-    val project = e.project ?: return
-    val path = Catalog.path(project) ?: return
-    val (bundles, taken) = Catalog.read(project, TITLE) { catalog ->
-      val names = catalog.bundles().ifEmpty { VersionCatalog.STANDARD_BUNDLES }
-      names to catalog.libraries().map { it.alias }.toSet()
-    } ?: return
-    val dialog = AddLibraryDialog(project, bundles, taken)
-    if (!dialog.showAndGet()) return
-    val coordinates = dialog.coordinates ?: return
-    val changed = DocumentEdits.edit(
-      project,
-      TITLE,
-      listOf(FileChange.toml(path) { VersionCatalog(it).addLibrary(dialog.alias, coordinates, dialog.bundle) }),
-    )
-    if (!changed) return
-    val lines = arrayListOf("Added $coordinates as ${dialog.alias} to the ${dialog.bundle} bundle.")
-    if (dialog.bundle == BUILDSRC) {
-      lines += "If it is a Gradle plugin, add its id(\"...\") line to the plugins block of the module that uses it."
-    }
-    service<Notifier>().info(project, TITLE, lines.joinToString("\n"))
-    GameProject.refresh(project)
-  }
-
-  private companion object {
-    const val TITLE = "Add Library"
-    const val BUILDSRC = "buildsrc"
-  }
-}
-
-/** Tools > FlixelGDX > Remove Library: lists the catalog's libraries and removes the one that is picked. */
-class RemoveLibraryAction : GameAction() {
-
-  override fun actionPerformed(e: AnActionEvent) {
-    val project = e.project ?: return
-    val path = Catalog.path(project) ?: return
-    val libraries = Catalog.read(project, TITLE) { it.libraries() } ?: return
-    val dialog = RemoveLibraryDialog(project, libraries)
-    if (!dialog.showAndGet()) return
-    val library = dialog.selected ?: return
-    val changed = DocumentEdits.edit(
-      project,
-      TITLE,
-      listOf(FileChange.toml(path) { VersionCatalog(it).removeLibrary(library.alias) }),
-    )
-    if (!changed) return
-    service<Notifier>().info(project, TITLE, "Removed ${library.alias} from the version catalog.")
-    GameProject.refresh(project)
-  }
-
-  private companion object {
-    const val TITLE = "Remove Library"
   }
 }
 

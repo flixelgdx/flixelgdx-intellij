@@ -79,15 +79,6 @@
       <add-to-group group-id="ToolsMenu" anchor="last"/>
       <add-to-group group-id="ProjectViewPopupMenu" anchor="last"/>
 
-      <action id="org.flixelgdx.intellij.AddLibrary"
-              class="org.flixelgdx.intellij.actions.AddLibraryAction"
-              text="Add Library..."
-              description="Add Maven coordinates to the version catalog and a module bundle"/>
-      <action id="org.flixelgdx.intellij.RemoveLibrary"
-              class="org.flixelgdx.intellij.actions.RemoveLibraryAction"
-              text="Remove Library..."
-              description="Remove a library from the version catalog and its bundles"/>
-      <separator/>
       <action id="org.flixelgdx.intellij.AddPlatform"
               class="org.flixelgdx.intellij.actions.AddPlatformAction"
               text="Add Platform..."

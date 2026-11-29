@@ -22,7 +22,7 @@ The source lives in one Gradle module under `src/main/kotlin/org/flixelgdx/intel
 - **`game`**: Recognizing a FlixelGDX game (`GameProject`), the notifications (`Notifier`), and the Gradle sync
   after a change (`GradleRefresh`).
 - **`wizard`**: The FlixelGDX entry in File > New > Project, which renders the templates and imports the result.
-- **`actions`**: The Tools > FlixelGDX menu and its dialogs (libraries, platforms, debugger, upgrade).
+- **`actions`**: The Tools > FlixelGDX menu and its dialogs (platforms, debugger, upgrade).
 - **`runconfig`**: The Gradle run configurations for each enabled platform, and the Open FlixelGDX Debugger
   before-launch step.
 - **`debugger`**: Finding, installing (from its latest GitHub release), and starting the FlixelGDX Debugger.

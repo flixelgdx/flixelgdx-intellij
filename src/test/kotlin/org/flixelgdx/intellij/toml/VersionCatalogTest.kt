@@ -42,62 +42,10 @@ class VersionCatalogTest : BasePlatformTestCase() {
     val core = catalog.libraries().first()
     assertEquals("org.flixelgdx:flixelgdx-core", core.module)
     assertEquals("flixelgdx", core.versionRef)
-    assertTrue(core.framework)
     assertEquals(listOf("core", "desktop", "android", "buildsrc"), catalog.bundles())
     assertEquals(listOf("flixelgdx-core"), catalog.bundle("core"))
     assertEquals("0.7.2", catalog.version("flixelgdx"))
     assertNull(catalog.version("nope"))
-  }
-
-  fun testAddLibraryKeepsCommentsAndAppendsToTheBundle() {
-    val ui = Coordinates.parse("org.flixelgdx:flixelgdx-ui:0.7.2")!!
-    val result = edit(GAME) { it.addLibrary("flixelgdx-ui", ui, "core") }
-    assertEquals(
-      GAME
-        .replace(
-          "kotlin-gradle-plugin = { module = \"org.jetbrains.kotlin:kotlin-gradle-plugin\", version.ref = \"kotlin\" }",
-          "kotlin-gradle-plugin = { module = \"org.jetbrains.kotlin:kotlin-gradle-plugin\", " +
-            "version.ref = \"kotlin\" }\n" +
-            "flixelgdx-ui = { module = \"org.flixelgdx:flixelgdx-ui\", version = \"0.7.2\" }",
-        )
-        .replace("core = [\"flixelgdx-core\"]", "core = [\"flixelgdx-core\", \"flixelgdx-ui\"]"),
-      result,
-    )
-  }
-
-  fun testAddLibraryToAnEmptyBundle() {
-    val ai = Coordinates.parse("com.badlogicgames.gdx:gdx-ai:1.8.2")!!
-    val result = edit(GAME) { it.addLibrary("gdx-ai", ai, "android") }
-    assertTrue(result.contains("android = [\"gdx-ai\"]"))
-  }
-
-  fun testAddLibraryCreatesAMissingBundle() {
-    val result = edit(GAME) { it.addLibrary("lib", Coordinates.parse("a:b:1")!!, "coreProcessors") }
-    assertTrue(result.contains("buildsrc = [\"kotlin-gradle-plugin\"]\ncoreProcessors = [\"lib\"]"))
-  }
-
-  fun testAddLibraryRefusesATakenAlias() {
-    try {
-      edit(GAME) { it.addLibrary("flixelgdx-core", Coordinates.parse("a:b:1")!!, "core") }
-      fail("expected an IllegalArgumentException")
-    } catch (expected: IllegalArgumentException) {
-      // The alias is already in the catalog.
-    }
-  }
-
-  fun testRemoveLibraryRemovesEntryBundleItemAndUnusedVersion() {
-    val result = edit(GAME) { it.removeLibrary("kotlin-gradle-plugin") }
-    assertFalse(result.contains("kotlin-gradle-plugin"))
-    assertFalse(result.contains("kotlin = \"2.3.21\""))
-    assertTrue(result.contains("buildsrc = []"))
-    assertTrue(result.contains("# The framework version."))
-  }
-
-  fun testRemoveFromTheMiddleOfABundle() {
-    val text = GAME.replace("core = [\"flixelgdx-core\"]", "core = [\"a\", \"flixelgdx-core\", \"b\"]")
-    val result = edit(text) { it.removeLibrary("flixelgdx-core") }
-    assertTrue(result.contains("core = [\"a\", \"b\"]"))
-    assertTrue(result.contains("flixelgdx = \"0.7.2\""))
   }
 
   fun testSetVersion() {

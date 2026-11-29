@@ -46,7 +46,7 @@ collection classes, and the WGSL shader contract) for its inspections and shader
 ## How the plugin edits a game
 
 ```
- menu actions (AddLibraryAction, AddPlatformAction, UpgradeAction, ...)
+ menu actions (AddPlatformAction, RemovePlatformAction, UpgradeAction)
                   |
                   v
    VersionCatalog / GameProjectToml / CatalogMerge (plan TextEdits from the TOML PSI)
@@ -70,7 +70,7 @@ Everything lives in one Gradle module, under `src/main/kotlin/org/flixelgdx/inte
 - **`template`**: `GameTemplates`, `TextTemplate`, `Escapes`, `GameTemplateData`, `GameNames` (class name and file name slug)
   and `ProjectWriter`, described above. Nothing here touches the IDE, so it is tested with plain unit tests.
 - **`toml`**: `TomlEdits` (small planned edits of TOML files), `VersionCatalog`, `GameProjectToml`, `CatalogMerge`,
-  `Coordinates`, `SettingsPluginVersion`, `DocumentEdits` (applies edits through the IDE's documents), and
+  `SettingsPluginVersion`, `DocumentEdits` (applies edits through the IDE's documents), and
   `ProjectToml` (a plain-text reader of the platforms for the startup check).
 - **`maven`**: `MavenCentral` reads `maven-metadata.xml` to find the latest release of an artifact.
 - **`game`**: `GameProject` (a project is a FlixelGDX game when its root has a `project.toml`), `Notifier`

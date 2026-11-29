@@ -19,12 +19,6 @@ and WGSL shader editing. It needs no extra command-line tools.
 - Adds a **FlixelGDX** menu under Tools (and in the project view menu when you select the project root) in FlixelGDX
   projects, which have a `project.toml` in the project root. Every action edits the project files directly, keeps
   your comments and layout, can be undone with Edit > Undo, and syncs Gradle afterwards:
-  - **Add Library** takes Maven coordinates (`group:artifact:version`), an alias and a bundle, adds a `[libraries]`
-    entry to `gradle/libs.versions.toml` and appends the alias to the bundle (`core` for game code, a platform name,
-    a name ending in `Processors` for annotation processors, or `buildsrc` for Gradle plugins). A Gradle plugin also
-    needs its `id("...")` line in the `plugins {}` block of the module that uses it; add that line by hand.
-  - **Remove Library** lists the catalog entries (the framework's own are greyed out) and removes the entry, its name
-    in every bundle, and its version when nothing else uses it.
   - **Add Platform** creates the module folder from the platform's templates (existing files are kept), copies the
     catalog entries the platform needs, and adds it to `platforms` in `project.toml`. **Remove Platform** takes it
     out of `platforms` and can delete the module folder.
