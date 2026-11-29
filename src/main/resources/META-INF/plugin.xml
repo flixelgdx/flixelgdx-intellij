@@ -1,7 +1,7 @@
 <idea-plugin>
   <id>org.flixelgdx.ide</id>
   <name>FlixelGDX</name>
-  <vendor url="https://github.com/flixelgdx">flixelgdx-foundation</vendor>
+  <vendor url="https://github.com/flixelgdx">FlixelGDX Foundation</vendor>
 
   <depends>com.intellij.modules.platform</depends>
   <depends>com.intellij.modules.java</depends>
